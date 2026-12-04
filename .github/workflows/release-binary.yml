@@ -32,7 +32,7 @@ jobs:
         include: ${{ fromJSON(inputs.platforms) }}
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build and package
         env:
           NAME: ${{ inputs.name }}

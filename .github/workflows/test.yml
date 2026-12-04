@@ -15,7 +15,13 @@ jobs:
   test:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # What a user's machine does. This repo uses SHA-256 object names, so check it for real.
+      - name: Clone and update as a user would
+        run: |
+          brew tap cinematicgenius007/tap
+          brew update
+          brew untap cinematicgenius007/tap
       - run: python3 -m unittest discover -s tests -v
       - name: Verify all packages
         run: |
