@@ -2,25 +2,25 @@
 class Dredge < Formula
   desc "Read-only disk-space explorer with a CLI and an MCP server"
   homepage "https://github.com/CinematicGenius007/dredge"
-  version "0.2.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/CinematicGenius007/dredge/releases/download/v0.2.0/dredge-v0.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "340431073fff9d13b401d968d9bba42323fedb1f90763da0bc95e377936ec2af"
+      url "https://github.com/CinematicGenius007/dredge/releases/download/v0.2.1/dredge-v0.2.1-aarch64-apple-darwin.tar.gz"
+      sha256 "aeed00a789beda8dbc41a54237d8de7869c10c7f81df57a4968d38d369a8ca87"
     end
 
     on_intel do
-      url "https://github.com/CinematicGenius007/dredge/releases/download/v0.2.0/dredge-v0.2.0-x86_64-apple-darwin.tar.gz"
-      sha256 "bb29a544f129cc1d5d5e3ac1e12e4e4567139aeda6bc4644abb1623276bbc914"
+      url "https://github.com/CinematicGenius007/dredge/releases/download/v0.2.1/dredge-v0.2.1-x86_64-apple-darwin.tar.gz"
+      sha256 "5608d061234a8a9a36ea590d112500f5d2155e28090656d45f7c23fee3bcb760"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/CinematicGenius007/dredge/releases/download/v0.2.0/dredge-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ec2c564265d272306dd403e49d2bbce8824cab02cebff3518771bf8becef6727"
+      url "https://github.com/CinematicGenius007/dredge/releases/download/v0.2.1/dredge-v0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "6b9b0a6c110840e1d043c3de278ddccd80ee5bd124d9fd2da4be09f5ad5d4179"
     end
   end
 
