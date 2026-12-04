@@ -1,0 +1,70 @@
+# Reusable: builds a CLI on native runners and publishes a GitHub release whose asset
+# names match templates/formula.toml. Called from project repos; needs no secrets.
+name: release-binary
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: Package name, used in asset names
+        required: true
+        type: string
+      build:
+        description: Shell command that leaves executables in $OUT
+        required: true
+        type: string
+      platforms:
+        description: JSON list of {os, arch, runner}
+        type: string
+        default: >-
+          [{"os":"macos","arch":"arm64","runner":"macos-15"},
+           {"os":"macos","arch":"x86_64","runner":"macos-15-intel"},
+           {"os":"linux","arch":"x86_64","runner":"ubuntu-22.04"},
+           {"os":"linux","arch":"arm64","runner":"ubuntu-22.04-arm"}]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include: ${{ fromJSON(inputs.platforms) }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package
+        env:
+          NAME: ${{ inputs.name }}
+          BUILD: ${{ inputs.build }}
+          OS: ${{ matrix.os }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          export OUT="$RUNNER_TEMP/out"
+          mkdir -p "$OUT" dist
+          bash -euo pipefail -c "$BUILD"
+          test -n "$(ls -A "$OUT")" || { echo "::error::build left nothing in \$OUT"; exit 1; }
+          if [ -f LICENSE ]; then cp LICENSE "$OUT/"; fi
+          tar -czf "dist/$NAME-${GITHUB_REF_NAME#v}-$OS-$ARCH.tar.gz" -C "$OUT" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}-${{ matrix.arch }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: release-*
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum -- *.tar.gz > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --generate-notes --verify-tag

@@ -1,0 +1,12 @@
+type = "formula"
+repo = "CinematicGenius007/fyke"
+desc = "Local-first RSS reader with a daemon, TUI and MCP server"
+license = "MIT"
+bin = ["fyke"]
+test = ["--version"]
+
+[assets]
+macos-arm64 = "fyke-{version}-aarch64-macos.tar.gz"
+macos-x86_64 = "fyke-{version}-x86_64-macos.tar.gz"
+linux-arm64 = "fyke-{version}-aarch64-linux-musl.tar.gz"
+linux-x86_64 = "fyke-{version}-x86_64-linux-musl.tar.gz"

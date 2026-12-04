@@ -1,0 +1,11 @@
+type = "formula"
+repo = "CinematicGenius007/dredge"
+desc = "Read-only disk-space explorer with a CLI and an MCP server"
+license = "MIT"
+bin = ["dredge"]
+test = ["--version"]
+
+[assets]
+macos-arm64 = "dredge-{tag}-aarch64-apple-darwin.tar.gz"
+macos-x86_64 = "dredge-{tag}-x86_64-apple-darwin.tar.gz"
+linux-x86_64 = "dredge-{tag}-x86_64-unknown-linux-gnu.tar.gz"

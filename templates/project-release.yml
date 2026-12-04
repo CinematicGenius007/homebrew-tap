@@ -1,0 +1,24 @@
+# Copy to <project>/.github/workflows/release.yml, edit `name` and `build`, push a v1.2.3 tag.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: CinematicGenius007/homebrew-tap/.github/workflows/release-binary.yml@main
+    permissions:
+      contents: write
+    with:
+      name: mytool
+      # Must leave the executables in $OUT. $OS is macos|linux, $ARCH is arm64|x86_64.
+      # Rust:
+      build: cargo build --release --locked && cp target/release/mytool "$OUT/"
+      # Go:
+      #   build: CGO_ENABLED=0 go build -o "$OUT/mytool" .
+      # Bun:
+      #   build: npm i -g bun && bun install --frozen-lockfile && bun build --compile src/cli.ts --outfile "$OUT/mytool"

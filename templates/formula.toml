@@ -1,0 +1,15 @@
+# Command-line tool. Becomes Formula/__NAME__.rb.
+type = "formula"
+repo = "__REPO__"
+desc = "One line, no leading article, no trailing period"
+license = "MIT"
+bin = ["__NAME__"]      # executables at the top of the archive
+test = ["--version"]    # arguments that must exit 0
+
+# Release asset names. {version} = 1.2.3, {tag} = v1.2.3. Delete platforms you do not ship.
+# These match what .github/workflows/release-binary.yml produces.
+[assets]
+macos-arm64 = "__NAME__-{version}-macos-arm64.tar.gz"
+macos-x86_64 = "__NAME__-{version}-macos-x86_64.tar.gz"
+linux-arm64 = "__NAME__-{version}-linux-arm64.tar.gz"
+linux-x86_64 = "__NAME__-{version}-linux-x86_64.tar.gz"

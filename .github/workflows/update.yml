@@ -1,0 +1,53 @@
+# Pulls the latest release of every package in packages/ and commits what changed.
+name: update
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+
+jobs:
+  update:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate
+        id: regen
+        continue-on-error: true # still publish the packages that worked
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/tap.py update
+
+      # Verified here because pushes made with GITHUB_TOKEN do not trigger test.yml.
+      - name: Verify changed packages
+        run: |
+          files=()
+          while IFS= read -r file; do files+=("$file"); done < <(git ls-files --modified --others --exclude-standard -- 'Formula/*.rb' 'Casks/*.rb')
+          scripts/verify.sh ${files[@]+"${files[@]}"}
+
+      - name: Commit
+        run: |
+          git add Formula Casks
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update $(git diff --cached --name-only | xargs -n1 basename | sed 's/\.rb$//' | paste -sd' ' -)"
+          git pull --rebase
+          git push
+
+      - name: Report failures
+        if: steps.regen.outcome == 'failure'
+        run: |
+          echo "::error::some packages failed to regenerate, see the Regenerate step"
+          exit 1

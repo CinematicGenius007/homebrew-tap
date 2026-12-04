@@ -1,0 +1,4 @@
+# minutae's release workflow already builds minutae.rb (scripts/homebrew-cask.ts).
+type = "release-cask"
+repo = "CinematicGenius007/minutae"
+cask_asset = "minutae.rb"

@@ -1,0 +1,10 @@
+# macOS GUI app (.dmg or .zip). Becomes Casks/__NAME__.rb.
+type = "cask"
+repo = "__REPO__"
+desc = "One line, no leading article, no trailing period"
+app = "__NAME__.app"    # bundle name inside the dmg/zip
+app_name = "__NAME__"
+
+[assets]
+macos-arm64 = "__NAME__-{version}-arm64.dmg"
+macos-x86_64 = "__NAME__-{version}-x86_64.dmg"

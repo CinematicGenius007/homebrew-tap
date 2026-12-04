@@ -1,0 +1,4 @@
+# The project builds its own cask and attaches it to each release. Becomes Casks/__NAME__.rb.
+type = "release-cask"
+repo = "__REPO__"
+cask_asset = "__NAME__.rb"
