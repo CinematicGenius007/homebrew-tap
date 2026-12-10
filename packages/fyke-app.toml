@@ -1,0 +1,11 @@
+# The macOS app. The command-line tool is packages/fyke.toml.
+# One universal zip serves both processors.
+type = "cask"
+repo = "CinematicGenius007/fyke"
+desc = "Local-first RSS reader"
+app = "Fyke.app"
+app_name = "Fyke"
+
+[assets]
+macos-arm64 = "Fyke-{version}-macos.zip"
+macos-x86_64 = "Fyke-{version}-macos.zip"
