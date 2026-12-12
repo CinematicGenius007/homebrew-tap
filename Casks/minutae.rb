@@ -1,9 +1,9 @@
 cask "minutae" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.4.0"
-  sha256 arm:   "2115050e8e50aab631dee2e6903a58eae15a1956be0950a18d3d21c37bc7aae4",
-         intel: "c6c52b80b06fea521f143f4949b183d5ec7ced664d9a642f6d75900df30698e1"
+  version "0.4.1"
+  sha256 arm:   "3cae0f005fb5a64b9476534688f785a1e901cda46e5824e0c19a007879e3814d",
+         intel: "c09055f64fc4cfc7db21cd0c0b4f794c446861257e382f141ee5c3792517cf34"
 
   url "https://github.com/CinematicGenius007/minutae/releases/download/v#{version}/Minutae_#{version}_#{arch}.dmg"
   name "Minutae"
